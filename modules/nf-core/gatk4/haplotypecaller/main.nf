@@ -18,8 +18,8 @@ process GATK4_HAPLOTYPECALLER {
     
 
 	output:
-	tuple val(meta), path("*.vcf.gz"), emit: vcf
-	tuple val(meta), path("*.tbi"), optional: true, emit: tbi
+	tuple val(meta), path("${meta.id}.vcf.gz"), emit: vcf
+	tuple val(meta), path("${meta.id}.vcf.gz.tbi"), optional: true, emit: tbi
 	tuple val(meta), path("*.realigned.bam"), optional: true, emit: bam
 	path "versions.yml", emit: versions
 

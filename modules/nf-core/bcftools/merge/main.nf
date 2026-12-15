@@ -13,8 +13,8 @@ process BCFTOOLS_MERGE {
     tuple val(meta3), path(fai)
 
     output:
-    tuple val(meta), path("*.{bcf,vcf}{,.gz}"), emit: vcf
-    tuple val(meta), path("*.{csi,tbi}"), emit: index, optional: true
+    tuple val(meta), path("*_merge.{bcf,vcf}{,.gz}"), emit: vcf
+    tuple val(meta), path("*_merge.*.{csi,tbi}"), emit: index, optional: true
     tuple val("${task.process}"), val('bcftools'), eval("bcftools --version | sed '1!d; s/^.*bcftools //'"), topic: versions, emit: versions_bcftools
 
     when:
